@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rumo aos 100K</title>
+    <style>
+        :root {
+            /* Verde vivo para o fundo */
+            --bg-green-dark: #004d1a;
+            --bg-green-bright: #00cc44;
+            --youtube-red: #FF0000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            overflow: hidden;
+            /* Fundo Verde Vivo Animado */
+            background: linear-gradient(-45deg, #003311, #00802b, #00cc44, #006622);
+            background-size: 400% 400%;
+            animation: gradientBg 10s ease infinite;
+        }
+
+        @keyframes gradientBg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Partículas sutis para dar vida ao fundo */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .particles span {
+            position: absolute;
+            display: block;
+            width: 15px;
+            height: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            bottom: -50px;
+            border-radius: 50%;
+            animation: moveUp 15s linear infinite;
+        }
+
+        @keyframes moveUp {
+            0% { transform: translateY(0); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+
+        /* Container Central Limpo */
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.75); /* Fundo escuro para contrastar com o verde */
+            padding: 3.5rem 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            max-width: 480px;
+            width: 90%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            color: #efefef;
+            line-height: 1.5;
+        }
+
+        .btn-youtube {
+            background: var(--youtube-red);
+            color: white;
+            padding: 18px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.2s, background 0.2s;
+            width: 100%;
+        }
+
+        .btn-youtube:hover {
+            transform: scale(1.03);
+            background: #cc0000;
+        }
+
+        .play-icon {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        footer {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particles">
+        <span style="left: 10%; animation-delay: 0s;"></span>
+        <span style="left: 30%; animation-delay: 4s;"></span>
+        <span style="left: 70%; animation-delay: 2s;"></span>
+        <span style="left: 90%; animation-delay: 6s;"></span>
+    </div>
+
+    <div class="container">
+        <h1>Rumo aos 100K inscritos</h1>
+        <p>Estamos na estrada rumo aos 100 mil inscritos e eu quero que você faça parte dessa história! em 2026. Inscreva-se para não perder nada.</p>
+        
+        <button id="ctaButton" class="btn-youtube">
+            <svg class="play-icon" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+            SUBSCREVER
+        </button>
+
+        <footer>ID: ajude um ao outro  a crescer</footer>
+    </div>
+
+    <script>
+        document.getElementById('ctaButton').addEventListener('click', function() {
+            const canalID = "UCFabJQ2_PWYag5_C1mq-MNA";
+            const subscribeUrl = `https://www.youtube.com/channel/${canalID}?sub_confirmation=1`;
+            
+            this.textContent = "A abrir...";
+            
+            setTimeout(() => {
+                window.location.href = subscribeUrl;
+            }, 500);
+        });
+    </script>
+</body>
+</html>
